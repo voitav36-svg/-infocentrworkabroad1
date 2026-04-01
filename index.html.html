@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkAbroad - Work in Europe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #f5f6fa; color: #2d3436; line-height: 1.6; }
+        .header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 70px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-left, .nav-right { display: flex; gap: 25px; align-items: center; }
+        .nav-link { color: #2d3436; text-decoration: none; font-weight: 600; font-size: 14px; transition: color 0.3s; }
+        .nav-link:hover { color: #0984e3; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; margin-top: 70px; position: relative; overflow: hidden; }
+        .hero-content { position: relative; z-index: 1; color: white; padding: 20px; }
+        .site-title { font-size: 4rem; font-weight: 700; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.5rem; opacity: 0.95; }
+        .countries-section { padding: 60px 20px; background: #f5f6fa; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: #2d3436; }
+        .carousel-wrapper { position: relative; display: flex; align-items: center; }
+        .carousel { display: flex; gap: 25px; overflow-x: auto; scroll-behavior: smooth; padding: 20px 10px; scrollbar-width: none; }
+        .carousel::-webkit-scrollbar { display: none; }
+        .country-card { flex: 0 0 280px; background: white; border-radius: 15px; overflow: hidden; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .country-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .flag-wrapper { width: 100%; height: 180px; overflow: hidden; background: #dfe6e9; display: flex; align-items: center; justify-content: center; }
+        .flag-img { width: 100%; height: 100%; object-fit: cover; }
+        .country-info { padding: 20px; text-align: center; }
+        .country-name { font-size: 1.3rem; font-weight: 700; color: #2d3436; margin-bottom: 8px; }
+        .job-count { color: #0984e3; font-weight: 600; font-size: 0.9rem; }
+        .carousel-btn { background: #0984e3; color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 1.3rem; transition: all 0.3s; flex-shrink: 0; z-index: 10; }
+        .carousel-btn:hover { background: #74b9ff; transform: scale(1.1); }
+        .services-section { padding: 60px 20px; background: white; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card { text-align: center; padding: 30px; border-radius: 15px; background: #f5f6fa; transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-icon { font-size: 3.5rem; margin-bottom: 15px; }
+        .service-card h3 { color: #2d3436; margin-bottom: 10px; font-size: 1.2rem; }
+        .service-card p { color: #636e72; font-size: 0.95rem; }
+        .footer { background: #2d3436; color: white; padding: 50px 20px 20px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer-section h3 { color: #0984e3; margin-bottom: 15px; font-size: 1.3rem; }
+        .footer-section p { margin-bottom: 10px; opacity: 0.9; line-height: 1.8; }
+        .footer-section a { color: #74b9ff; text-decoration: none; }
+        .footer-section a:hover { text-decoration: underline; }
+        .whatsapp-link { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: 600; transition: background 0.3s; }
+        .whatsapp-link:hover { background: #128C7E; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.8; font-size: 0.9rem; }
+        .country-page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 120px 20px 60px; text-align: center; margin-top: 70px; }
+        .country-page-header img { width: 180px; height: 120px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 4px solid white; }
+        .country-page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .country-page-header p { max-width: 700px; margin: 0 auto; opacity: 0.95; font-size: 1.1rem; }
+        .content-section { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+        .back-btn { display: inline-block; margin-bottom: 30px; padding: 12px 25px; background: #0984e3; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: background 0.3s; }
+        .back-btn:hover { background: #74b9ff; }
+        .benefits-section h2, .photos-section h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; color: #2d3436; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 50px; }
+        .benefit-card { background: white; padding: 25px; border-radius: 12px; border-left: 5px solid #0984e3; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .benefit-card h3 { color: #0984e3; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+        .photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .photo-card { border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); aspect-ratio: 4/3; background: #dfe6e9; }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .photo-card:hover img { transform: scale(1.1); }
+        .vacancies-btn { display: block; width: fit-content; margin: 0 auto; padding: 18px 40px; background: #00b894; color: white; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem; transition: background 0.3s; }
+        .vacancies-btn:hover { background: #55efc4; }
+        .vacancies-page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 120px 20px 60px; text-align: center; margin-top: 70px; }
+        .vacancies-page-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .vacancy-card { background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; display: grid; grid-template-columns: 200px 1fr 180px; gap: 25px; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .vacancy-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .vacancy-photo { width: 100%; height: 150px; border-radius: 10px; object-fit: cover; background: #dfe6e9; }
+        .vacancy-info h3 { color: #0984e3; font-size: 1.4rem; margin-bottom: 12px; }
+        .vacancy-info p { color: #636e72; margin-bottom: 8px; font-size: 0.95rem; }
+        .salary-box { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; }
+        .salary-box .amount { font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; }
+        .salary-box .period { font-size: 0.85rem; opacity: 0.9; }
+        .apply-btn { display: block; width: 100%; padding: 12px; background: #0984e3; color: white; text-align: center; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 15px; transition: background 0.3s; }
+        .apply-btn:hover { background: #74b9ff; }
+        @media (max-width: 768px) {
+            .site-title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .nav-left, .nav-right { gap: 15px; }
+            .nav-link { font-size: 12px; }
+            .country-card { flex: 0 0 240px; }
+            .vacancy-card { grid-template-columns: 1fr; text-align: center; }
+            .vacancy-photo { height: 200px; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header class="header" id="mainHeader">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="#" class="nav-link">Services</a>
+                <a href="#" class="nav-link">Vacancies</a>
+            </div>
+            <div class="nav-right">
+                <a href="#contacts" class="nav-link">Contact</a>
+                <a href="#about" class="nav-link">About Us</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="mainPage">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="site-title">WorkAbroad</h1>
+                <p class="subtitle">Find your dream job in Europe</p>
+            </div>
+        </section>
+
+        <section class="countries-section">
+            <div class="section-container">
+                <h2 class="section-title">Choose a country</h2>
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn prev" onclick="scrollCarousel(-1)">❮</button>
+                    <div class="carousel" id="countriesCarousel"></div>
+                    <button class="carousel-btn next" onclick="scrollCarousel(1)">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="section-container">
+                <h2 class="section-title">Our services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Job search</h3>
+                        <p>Individual job selection based on your skills</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3>Documents</h3>
+                        <p>Help with work visa processing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer" id="contacts">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📧 infocentrworkabroad@gmail.com</p>
+                    <p>📞 <a href="tel:+48795667301">+48 795 667 301</a></p>
+                    <a href="https://wa.me/48795667301" class="whatsapp-link" target="_blank">💬 WhatsApp</a>
+                </div>
+                <div class="footer-section" id="about">
+                    <h3>About Us</h3>
+                    <p><strong>SAJGONBUD SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong></p>
+                    <p>KRS: 0001103547</p>
+                    <p>NIP: 8133914884</p>
+                    <p>REGON: 528510057</p>
+                    <p>📍 <a href="https://maps.google.com/?q=Wincentego+Pola+18,35-021+Rzeszów,Polska" target="_blank">Wincentego Pola 18, 35-021 Rzeszów, Poland</a></p>
+                    <p>We help find jobs abroad since 2024. Legal employment and full support.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAJGONBUD Sp. z o.o. All rights reserved</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="countryPage" class="hidden"><div id="countryContent"></div></div>
+    <div id="vacanciesPage" class="hidden"><div id="vacanciesContent"></div></div>
+
+    <script>
+        const countries = {
+            germany: {
+                id: 'germany', name: 'Germany', flag: 'https://flagcdn.com/w320/de.png',
+                description: 'Germany is the economic heart of Europe. High salaries and excellent social protection.',
+                benefits: ['💰 Salary from 2500€', '🏥 Full health insurance', '📄 Official employment contract', '🏖️ 30 days paid vacation', '💶 Stable payments twice a month', '🚐 Free transport to work'],
+                photos: [
+                    'images/jobs/warehouse-worker.jpg',
+                    'images/jobs/forklift-driver.jpg',
+                    'images/jobs/construction-worker.jpg',
+                    'images/jobs/nurse.jpg',
+                    'images/jobs/cook.jpg'
+                ],
+                vacancies: [
+                    { title: 'Warehouse Worker', salary: '2500€', img: 'images/jobs/warehouse-worker.jpg', desc: 'Order picking, packing' },
+                    { title: 'Forklift Driver', salary: '2800€', img: 'images/jobs/forklift-driver.jpg', desc: 'Operating warehouse machinery' },
+                    { title: 'Construction Worker', salary: '3000€', img: 'images/jobs/construction-worker.jpg', desc: 'Finishing works, masonry' },
+                    { title: 'Nurse', salary: '3500€', img: 'images/jobs/nurse.jpg', desc: 'Patient care in clinic' },
+                    { title: 'Cook', salary: '2700€', img: 'images/jobs/cook.jpg', desc: 'Cooking in restaurant' }
+                ]
+            },
+            czech: {
+                id: 'czech', name: 'Czech Republic', flag: 'https://flagcdn.com/w320/cz.png',
+                description: 'Czech Republic offers great work-life balance. Close to home and understandable language.',
+                benefits: ['💰 Salary from 1800€', '🏠 Free accommodation', '🍲 Meals provided', '📄 Official employment', '🚐 Transfer to work', '💶 Weekly payments'],
+                photos: [
+                    'images/jobs/production-operator.jpg',
+                    'images/jobs/baker.jpg',
+                    'images/jobs/welder.jpg',
+                    'images/jobs/packer.jpg',
+                    'images/jobs/driver.jpg'
+                ],
+                vacancies: [
+                    { title: 'Production Operator', salary: '1900€', img: 'images/jobs/production-operator.jpg', desc: 'Work on production line' },
+                    { title: 'Baker', salary: '2100€', img: 'images/jobs/baker.jpg', desc: 'Baking bread and pastries' },
+                    { title: 'Welder', salary: '2400€', img: 'images/jobs/welder.jpg', desc: 'Welding work at factory' },
+                    { title: 'Packer', salary: '1800€', img: 'images/jobs/packer.jpg', desc: 'Packaging finished products' },
+                    { title: 'Driver', salary: '2200€', img: 'images/jobs/driver.jpg', desc: 'Cargo transportation' }
+                ]
+            },
+            portugal: {
+                id: 'portugal', name: 'Portugal', flag: 'https://flagcdn.com/w320/pt.png',
+                description: 'Warm climate and friendly people. Great choice for seasonal work.',
+                benefits: ['💰 Salary from 1500€', '☀️ Warm climate year-round', '🏖️ Work by the ocean', '🍷 Cultural environment', '📄 Legal employment', '🏠 Housing assistance'],
+                photos: [
+                    'images/jobs/fruit-picker.jpg',
+                    'images/jobs/waiter.jpg',
+                    'images/jobs/maid.jpg',
+                    'images/jobs/cook.jpg',
+                    'images/jobs/animator.jpg'
+                ],
+                vacancies: [
+                    { title: 'Fruit Picker', salary: '1600€', img: 'images/jobs/fruit-picker.jpg', desc: 'Citrus and berry harvesting' },
+                    { title: 'Waiter', salary: '1700€', img: 'images/jobs/waiter.jpg', desc: 'Work in seaside restaurant' },
+                    { title: 'Maid', salary: '1500€', img: 'images/jobs/maid.jpg', desc: 'Hotel room cleaning' },
+                    { title: 'Cook', salary: '1900€', img: 'images/jobs/cook.jpg', desc: 'National cuisine cooking' },
+                    { title: 'Animator', salary: '1600€', img: 'images/jobs/animator.jpg', desc: 'Entertainment program in hotel' }
+                ]
+            },
+            italy: {
+                id: 'italy', name: 'Italy', flag: 'https://flagcdn.com/w320/it.png',
+                description: 'Work in tourism, agriculture and manufacturing.',
+                benefits: ['💰 Salary from 1700€', '🍝 Delicious Italian food', '🏛️ Rich culture', '🌞 Sunny climate', '📄 EU standard contract', '🎓 Training opportunities'],
+                photos: [
+                    'images/jobs/kitchen-helper.jpg',
+                    'images/jobs/olive-picker.jpg',
+                    'images/jobs/maid.jpg',
+                    'images/jobs/salesperson.jpg',
+                    'images/jobs/barista.jpg'
+                ],
+                vacancies: [
+                    { title: 'Kitchen Helper', salary: '1800€', img: 'images/jobs/kitchen-helper.jpg', desc: 'Food prep, chef assistance' },
+                    { title: 'Olive Picker', salary: '1700€', img: 'images/jobs/olive-picker.jpg', desc: 'Seasonal olive harvesting' },
+                    { title: 'Maid', salary: '1750€', img: 'images/jobs/maid.jpg', desc: 'Hotel cleaning' },
+                    { title: 'Salesperson', salary: '1900€', img: 'images/jobs/salesperson.jpg', desc: 'Shop work' },
+                    { title: 'Barista', salary: '1850€', img: 'images/jobs/barista.jpg', desc: 'Coffee preparation' }
+                ]
+            },
+            bulgaria: {
+                id: 'bulgaria', name: 'Bulgaria', flag: 'https://flagcdn.com/w320/bg.png',
+                description: 'Close culture and language. Many vacancies in service sector.',
+                benefits: ['💰 Salary from 1200€', '🗣️ Understandable Slavic language', '🏨 Hotel work', '📄 Fast processing', '🚐 Transfer included', '🏖️ Work by the sea'],
+                photos: [
+                    'images/jobs/maid.jpg',
+                    'images/jobs/waiter.jpg',
+                    'images/jobs/cook.jpg',
+                    'images/jobs/animator.jpg',
+                    'images/jobs/security-guard.jpg'
+                ],
+                vacancies: [
+                    { title: 'Maid', salary: '1300€', img: 'images/jobs/maid.jpg', desc: 'Hotel room cleaning' },
+                    { title: 'Waiter', salary: '1400€', img: 'images/jobs/waiter.jpg', desc: 'Restaurant service' },
+                    { title: 'Cook', salary: '1500€', img: 'images/jobs/cook.jpg', desc: 'Meal preparation' },
+                    { title: 'Animator', salary: '1350€', img: 'images/jobs/animator.jpg', desc: 'Entertainment program' },
+                    { title: 'Security Guard', salary: '1250€', img: 'images/jobs/security-guard.jpg', desc: 'Facility security' }
+                ]
+            },
+            croatia: {
+                id: 'croatia', name: 'Croatia', flag: 'https://flagcdn.com/w320/hr.png',
+                description: 'Resort work in summer. High season on Adriatic coast.',
+                benefits: ['💰 Salary from 1400€ + tips', '🏖️ Work by the sea', '🍽️ Meals included', '🏠 Accommodation provided', '📄 Seasonal contract', '☀️ High season'],
+                photos: [
+                    'images/jobs/waiter.jpg',
+                    'images/jobs/cook.jpg',
+                    'images/jobs/maid.jpg',
+                    'images/jobs/bartender.jpg',
+                    'images/jobs/lifeguard.jpg'
+                ],
+                vacancies: [
+                    { title: 'Waiter', salary: '1500€', img: 'images/jobs/waiter.jpg', desc: 'Seaside restaurant work' },
+                    { title: 'Cook', salary: '1700€', img: 'images/jobs/cook.jpg', desc: 'Meal preparation' },
+                    { title: 'Maid', salary: '1400€', img: 'images/jobs/maid.jpg', desc: 'Hotel cleaning' },
+                    { title: 'Bartender', salary: '1600€', img: 'images/jobs/bartender.jpg', desc: 'Bar work' },
+                    { title: 'Lifeguard', salary: '1500€', img: 'images/jobs/lifeguard.jpg', desc: 'Beach work' }
+                ]
+            },
+            serbia: {
+                id: 'serbia', name: 'Serbia', flag: 'https://flagcdn.com/w320/rs.png',
+                description: 'Developing labor market. Easy permit processing.',
+                benefits: ['💰 Salary from 1100€', '🗣️ Slavic language', '📄 Easy processing', '🏭 Modern factory work', '🏠 Employer housing', '💶 Stable payments'],
+                photos: [
+                    'images/jobs/packer.jpg',
+                    'images/jobs/production-operator.jpg',
+                    'images/jobs/driver.jpg',
+                    'images/jobs/welder.jpg',
+                    'images/jobs/security-guard.jpg'
+                ],
+                vacancies: [
+                    { title: 'Packer', salary: '1200€', img: 'images/jobs/packer.jpg', desc: 'Product packaging' },
+                    { title: 'Factory Worker', salary: '1300€', img: 'images/jobs/production-operator.jpg', desc: 'Line work' },
+                    { title: 'Driver', salary: '1400€', img: 'images/jobs/driver.jpg', desc: 'Cargo transportation' },
+                    { title: 'Welder', salary: '1500€', img: 'images/jobs/welder.jpg', desc: 'Welding work' },
+                    { title: 'Security', salary: '1150€', img: 'images/jobs/security-guard.jpg', desc: 'Facility security' }
+                ]
+            },
+            romania: {
+                id: 'romania', name: 'Romania', flag: 'https://flagcdn.com/w320/ro.png',
+                description: 'Many factories and plants. Stable work.',
+                benefits: ['💰 Salary from 1300€', '🏭 Factory work', '📄 Stable contract', '🏠 Employer housing', '🚐 Free transfer', '💶 On-time payments'],
+                photos: [
+                    'images/jobs/seamstress.jpg',
+                    'images/jobs/machine-operator.jpg',
+                    'images/jobs/packer.jpg',
+                    'images/jobs/warehouse-worker.jpg',
+                    'images/jobs/driver.jpg'
+                ],
+                vacancies: [
+                    { title: 'Seamstress', salary: '1400€', img: 'images/jobs/seamstress.jpg', desc: 'Sewing clothes' },
+                    { title: 'Machine Operator', salary: '1500€', img: 'images/jobs/machine-operator.jpg', desc: 'Machine work' },
+                    { title: 'Packer', salary: '1300€', img: 'images/jobs/packer.jpg', desc: 'Product packaging' },
+                    { title: 'Warehouse Worker', salary: '1350€', img: 'images/jobs/warehouse-worker.jpg', desc: 'Warehouse work' },
+                    { title: 'Driver', salary: '1450€', img: 'images/jobs/driver.jpg', desc: 'Transportation' }
+                ]
+            },
+            norway: {
+                id: 'norway', name: 'Norway', flag: 'https://flagcdn.com/w320/no.png',
+                description: 'Highest salaries in Europe. Harsh climate.',
+                benefits: ['💰 Salary from 4000€', '🏔️ Stunning nature', '🏥 Full social protection', '📄 Official contract', '🎓 Career growth', '💶 Best conditions in EU'],
+                photos: [
+                    'images/jobs/fisherman.jpg',
+                    'images/jobs/production-operator.jpg',
+                    'images/jobs/driver.jpg',
+                    'images/jobs/construction-worker.jpg',
+                    'images/jobs/nurse.jpg'
+                ],
+                vacancies: [
+                    { title: 'Fisherman', salary: '4500€', img: 'images/jobs/fisherman.jpg', desc: 'Work at sea' },
+                    { title: 'Factory Worker', salary: '4000€', img: 'images/jobs/production-operator.jpg', desc: 'Production work' },
+                    { title: 'Driver', salary: '4200€', img: 'images/jobs/driver.jpg', desc: 'Cargo transportation' },
+                    { title: 'Construction Worker', salary: '4300€', img: 'images/jobs/construction-worker.jpg', desc: 'Construction work' },
+                    { title: 'Nurse', salary: '5000€', img: 'images/jobs/nurse.jpg', desc: 'Hospital work' }
+                ]
+            }
+        };
+
+        function renderCarousel() {
+            const carousel = document.getElementById('countriesCarousel');
+            carousel.innerHTML = Object.values(countries).map(c => `
+                <div class="country-card" onclick="openCountryPage('${c.id}')">
+                    <div class="flag-wrapper"><img src="${c.flag}" alt="${c.name}" class="flag-img" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:#dfe6e9;color:#636e72;font-weight:600\'>${c.name}</div>'"></div>
+                    <div class="country-info"><div class="country-name">${c.name}</div><div class="job-count">${c.vacancies.length} vacancies</div></div>
+                </div>`).join('');
+        }
+
+        function scrollCarousel(dir) {
+            document.getElementById('countriesCarousel').scrollBy({ left: dir * 300, behavior: 'smooth' });
+        }
+
+        function openCountryPage(id) {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('mainHeader').classList.add('hidden');
+            document.getElementById('countryPage').classList.remove('hidden');
+            document.getElementById('vacanciesPage').classList.add('hidden');
+            renderCountryPage(id);
+            window.scrollTo(0, 0);
+        }
+
+        function openVacanciesPage(id) {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('mainHeader').classList.add('hidden');
+            document.getElementById('countryPage').classList.add('hidden');
+            document.getElementById('vacanciesPage').classList.remove('hidden');
+            renderVacanciesPage(id);
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('mainHeader').classList.remove('hidden');
+            document.getElementById('countryPage').classList.add('hidden');
+            document.getElementById('vacanciesPage').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function renderCountryPage(id) {
+            const c = countries[id];
+            if (!c) return;
+            document.getElementById('countryContent').innerHTML = `
+                <div class="country-page-header">
+                    <img src="${c.flag}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/180x120/0984e3/ffffff?text=${c.name}'">
+                    <h1>${c.name}</h1><p>${c.description}</p>
+                </div>
+                <div class="content-section">
+                    <a href="#" onclick="goHome();return false" class="back-btn">← Back</a>
+                    <div class="benefits-section"><h2>Work Benefits</h2><div class="benefits-grid">
+                        ${c.benefits.map(b => `<div class="benefit-card"><h3>${b}</h3></div>`).join('')}
+                    </div></div>
+                    <div class="photos-section"><h2>Photos</h2><div class="photos-grid">
+                        ${c.photos.map(p => `<div class="photo-card"><img src="${p}" alt="Work" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:#dfe6e9;color:#636e72;font-size:14px;text-align:center;padding:10px\'>Add photo:<br>${p.split('/').pop()}</div>'"></div>`).join('')}
+                    </div></div>
+                    <a href="#" onclick="openVacanciesPage('${c.id}');return false" class="vacancies-btn">View vacancies →</a>
+                </div>`;
+        }
+
+       function renderVacanciesPage(id) {
+    const c = countries[id];
+    if (!c) return;
+    document.getElementById('vacanciesContent').innerHTML = `
+        <div class="vacancies-page-header"><h1>Vacancies in ${c.name}</h1></div>
+        <div class="content-section">
+            <a href="#" onclick="openCountryPage('${c.id}');return false" class="back-btn">← Back</a>
+            <div class="vacancies-list">
+                ${c.vacancies.map(v => `
+                    <div class="vacancy-card">
+                        <img src="${v.img}" alt="${v.title}" class="vacancy-photo" onerror="this.src='https://via.placeholder.com/400x300/0984e3/ffffff?text=${encodeURIComponent(v.title)}'">
+                        <div class="vacancy-info"><h3>${v.title}</h3><p><strong>Description:</strong> ${v.desc}</p>
+                            <a href="https://wa.me/48795667301?text=I'm%20interested%20in%20${encodeURIComponent(v.title)}%20position%20in%20${encodeURIComponent(c.name)}" class="apply-btn" target="_blank">💬 Apply via WhatsApp</a>
+                        </div>
+                        <div class="salary-box"><div class="amount">${v.salary}</div><div class="period">per month</div></div>
+                    </div>`).join('')}
+            </div>
+        </div>`;
+}
+        document.addEventListener('DOMContentLoaded', renderCarousel);
+    </script>
+</body>
+</html>
